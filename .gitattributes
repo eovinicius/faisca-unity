@@ -1,0 +1,7 @@
+* text=auto
+*.cs text eol=crlf
+*.png binary
+*.wav binary
+*.ttf binary
+*.pdf binary
+*.docx binary
