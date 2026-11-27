@@ -717,6 +717,11 @@ namespace Faisca.EditorTools
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
+            // Na Unity 6.x, NewScene descarrega assets sem uso e invalida as referências aos
+            // tiles criados antes; recarrega-os do disco para que SetTile funcione.
+            foreach (var k in tiles.Keys.ToList())
+                tiles[k] = AssetDatabase.LoadAssetAtPath<Tile>($"{TilesDir}/{k}.asset");
+
             // ---- grid e tilemaps
             var gridGo = new GameObject("Grid");
             gridGo.AddComponent<Grid>();
@@ -838,6 +843,15 @@ namespace Faisca.EditorTools
             }
             solid.CompressBounds();
             oneWay.CompressBounds();
+
+            // Gera agora a geometria dos colisores (a Unity 6.x salvaria o CompositeCollider2D vazio).
+            foreach (var tm in new[] { solid, oneWay, ladders, spikes, sludge })
+            {
+                var tcol = tm.GetComponent<TilemapCollider2D>();
+                if (tcol != null) tcol.ProcessTilemapChanges();
+                var comp = tm.GetComponent<CompositeCollider2D>();
+                if (comp != null) comp.GenerateGeometry();
+            }
 
             // ---- paredes invisíveis nas bordas
             var bounds = new GameObject("LevelBounds");

@@ -50,16 +50,21 @@ Mapas completos (renderizados a partir dos arquivos de fase com os sprites do jo
 ![Setor 3](Docs/levels/Level03.png)
 ![Setor 4](Docs/levels/Level04.png)
 
-Capturas de tela do jogo rodando ficam em [`Docs/screenshots`](Docs/screenshots).
+### Capturas de tela
+
+| Menu principal | Setor 1 com o HUD | Pausa |
+|---|---|---|
+| ![Menu principal](Docs/screenshots/01_menu.png) | ![Setor 1](Docs/screenshots/02_setor1.png) | ![Pausa](Docs/screenshots/03_pausa.png) |
 
 ## ▶️ Como executar
 
 ### Jogar a versão exportada
-1. Baixe o `.zip` do jogo (Releases ou pasta de entrega).
+1. Baixe o `Faisca_Windows.zip` na página de [Releases](../../releases/latest) (ou na pasta de entrega).
 2. Extraia e execute `Faisca.exe` (Windows).
 
 ### Abrir o projeto na Unity
 Requisitos: **Unity 2022.3 LTS ou Unity 6** com o módulo *Windows Build Support* (instalado pelo Unity Hub).
+O build da versão publicada foi gerado e testado na **Unity 6.6 (6000.6.11f1)**, com o template *2D (Built-In Render Pipeline)*.
 
 1. Clone o repositório e abra a pasta no **Unity Hub** (*Add → Add project from disk*).
 2. Ao abrir pela primeira vez, a Unity pergunta se deseja **gerar o projeto** – clique em **Gerar agora**.
