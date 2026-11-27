@@ -59,7 +59,7 @@ Mapas completos (renderizados a partir dos arquivos de fase com os sprites do jo
 ## ▶️ Como executar
 
 ### Jogar a versão exportada
-1. Baixe o `Faisca_Windows.zip` na página de [Releases](../../releases/latest) (ou na pasta de entrega).
+1. Baixe o `Faisca_Windows.zip` (enviado junto com a entrega do trabalho ou, se houver, na página de [Releases](../../releases)).
 2. Extraia e execute `Faisca.exe` (Windows).
 
 ### Abrir o projeto na Unity
